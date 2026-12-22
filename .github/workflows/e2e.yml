@@ -20,7 +20,7 @@ jobs:
             25
             17
           cache: gradle
-      - run: ./gradlew bootJar
+      - run: .github/scripts/gradle.sh bootJar
       - name: Start the packaged application
         run: |
           mkdir run && cd run
@@ -35,7 +35,7 @@ jobs:
       - name: Run the API tests against it
         run: |
           if ./gradlew --quiet tasks --all | grep -q '^apiTest\b'; then
-            ./gradlew apiTest
+            .github/scripts/gradle.sh apiTest
           fi
         env:
           API_BASE_URL: http://localhost:8080

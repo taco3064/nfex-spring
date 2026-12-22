@@ -1,5 +1,5 @@
 {
-  "checks": ["./gradlew --no-daemon spotlessCheck testClasses"],
+  "checks": [".github/scripts/gradle.sh --no-daemon spotlessCheck testClasses"],
   "verify": {
     "test": { "workflow": "test.yml" },
     "e2e": { "workflow": "e2e.yml" }

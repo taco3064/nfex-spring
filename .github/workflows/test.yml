@@ -22,4 +22,4 @@ jobs:
             17
           cache: gradle
       # Compiles, checks the format, runs the tests and packages the application.
-      - run: ./gradlew build
+      - run: .github/scripts/gradle.sh build
