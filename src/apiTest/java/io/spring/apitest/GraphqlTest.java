@@ -7,7 +7,6 @@ import static org.hamcrest.Matchers.matchesPattern;
 import static org.hamcrest.Matchers.notNullValue;
 
 import io.restassured.response.Response;
-import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class GraphqlTest extends ApiTestBase {
@@ -114,7 +113,8 @@ class GraphqlTest extends ApiTestBase {
         .then()
         .statusCode(200)
         .body("data.articles.edges.node.slug", contains(a))
-        .body("data.articles.pageInfo.hasNextPage", equalTo(false));
+        .body("data.articles.pageInfo.hasNextPage", equalTo(false))
+        .body("data.articles.pageInfo.hasPreviousPage", equalTo(false));
   }
 
   @Test
@@ -127,22 +127,18 @@ class GraphqlTest extends ApiTestBase {
     String c = createArticle(author);
 
     Response last = graphql(null, ARTICLES_PAGE, map("last", 2, "author", author.username));
-    last.then().statusCode(200);
-    List<String> slugs = last.path("data.articles.edges.node.slug");
-    org.junit.jupiter.api.Assertions.assertEquals(2, slugs.size());
-    org.junit.jupiter.api.Assertions.assertTrue(
-        List.of(a, b, c).containsAll(slugs), "the page holds the author's own articles");
-    boolean hasPrevious = last.path("data.articles.pageInfo.hasPreviousPage");
-    org.junit.jupiter.api.Assertions.assertTrue(hasPrevious);
+    last.then()
+        .statusCode(200)
+        .body("data.articles.edges.node.slug", contains(b, a))
+        .body("data.articles.pageInfo.hasPreviousPage", equalTo(true))
+        .body("data.articles.pageInfo.hasNextPage", equalTo(false));
 
     String startCursor = last.path("data.articles.pageInfo.startCursor");
-    Response before =
-        graphql(
-            null, ARTICLES_PAGE, map("last", 2, "before", startCursor, "author", author.username));
-    before.then().statusCode(200);
-    List<String> earlier = before.path("data.articles.edges.node.slug");
-    org.junit.jupiter.api.Assertions.assertEquals(1, earlier.size());
-    org.junit.jupiter.api.Assertions.assertFalse(slugs.contains(earlier.get(0)));
+    graphql(null, ARTICLES_PAGE, map("last", 2, "before", startCursor, "author", author.username))
+        .then()
+        .statusCode(200)
+        .body("data.articles.edges.node.slug", contains(c))
+        .body("data.articles.pageInfo.hasPreviousPage", equalTo(false));
   }
 
   @Test
