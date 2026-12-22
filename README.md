@@ -1,13 +1,13 @@
-# spring-boot-realworld-example-app
+# nfex-spring
 
 > **Nibfin experiments.** This repository is one of a series that tests how far [Nibfin](https://taco3064.github.io/gh-nibfin/) can go beyond everyday feature work. Each one starts from a Proposal with numbered rules. Nibfin splits it into Issues, its station writes and checks the work, and a workflow verifies the result after every merge.
 >
 > | Experiment | What Nibfin makes | Status |
 > | --- | --- | --- |
-> | [nibfin-intro-video](https://github.com/taco3064/nibfin-intro-video) | A narrated introduction film, as code | Done · [watch it](https://taco3064.github.io/nibfin-intro-video/) |
-> | [nibfin-3d-character](https://github.com/taco3064/nibfin-3d-character) | A rigged 3D character, as code | In progress |
-> | [react-tetris](https://github.com/taco3064/react-tetris) | An old React 15 game, upgraded to React 19 | Upgrade done · [play it](https://taco3064.github.io/react-tetris/?lan=en) |
-> | [spring-boot-realworld-example-app](https://github.com/taco3064/spring-boot-realworld-example-app) | A Spring Boot 2.6 backend, upgraded to Spring Boot 4 | In progress |
+> | [nfex-intro](https://github.com/taco3064/nfex-intro) | A narrated introduction film, as code | Done · [watch it](https://taco3064.github.io/nfex-intro/) |
+> | [nfex-3d](https://github.com/taco3064/nfex-3d) | A rigged 3D character, as code | In progress |
+> | [nfex-tetris](https://github.com/taco3064/nfex-tetris) | An old React 15 game, upgraded to React 19 | Upgrade done · [play it](https://taco3064.github.io/nfex-tetris/?lan=en) |
+> | [nfex-spring](https://github.com/taco3064/nfex-spring) | A Spring Boot 2.6 backend, upgraded to Spring Boot 4 | In progress |
 >
 > **Try Nibfin:** [Quick start](https://taco3064.github.io/gh-nibfin/quick-start/) · [How it works](https://taco3064.github.io/gh-nibfin/how-it-works/) · [Beyond software](https://taco3064.github.io/gh-nibfin/extended-uses/) · [Live results](https://taco3064.github.io/gh-nibfin/live/) · [GitHub Marketplace](https://github.com/marketplace/nibfin) · [Claude plugin](https://claude.ai/customize/plugins/id/9d673008-814c-47be-8563-b7cfa7d05827%40anthropic-plugin-directory?via=directory)
 
@@ -22,7 +22,7 @@ A blogging backend written for Spring Boot 2.6, being upgraded by Nibfin to Spri
 | Step | In this repo |
 | --- | --- |
 | Proposal | What the API does and the upgrade rules, with numbered rules: what a client sees, how current the dependencies must be, and the order of an upgrade |
-| Issues | [One request](https://github.com/taco3064/spring-boot-realworld-example-app/issues) becomes the Issues. `Blocked by` decides the order |
+| Issues | [One request](https://github.com/taco3064/nfex-spring/issues) becomes the Issues. `Blocked by` decides the order |
 | Build | Nibfin's station writes the code for each Issue, checks the result against the rules and merges it |
 | Verify | After each merge, the `Test` workflow builds the project and runs its tests, and the `E2E` workflow starts the packaged application and calls it over HTTP |
 
@@ -43,7 +43,7 @@ A blogging backend written for Spring Boot 2.6, being upgraded by Nibfin to Spri
 | --- | --- |
 | How the checks and the verification after each merge are set up | [`.nibfin/settings.json`](.nibfin/settings.json) and [`.github/workflows/`](.github/workflows/) |
 | How a project gives Nibfin a JDK | [`.nibfin/Containerfile`](.nibfin/Containerfile) |
-| How the request is split and ordered | [Issues](https://github.com/taco3064/spring-boot-realworld-example-app/issues?q=is%3Aissue) |
+| How the request is split and ordered | [Issues](https://github.com/taco3064/nfex-spring/issues?q=is%3Aissue) |
 
 ## Scripts
 
