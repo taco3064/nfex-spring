@@ -53,6 +53,7 @@ The build needs Java 17 or later.
 | --- | --- |
 | `./gradlew bootRun` | Runs the application at http://localhost:8080 |
 | `./gradlew build` | Checks the format, runs the tests and packages the application |
+| `./gradlew apiTest` | Runs the HTTP tests against an application already running at `API_BASE_URL` (for example `http://localhost:8080`); `./gradlew build` does not run them |
 | `./gradlew spotlessApply` | Formats the source |
 
 ## Build your own with Nibfin
