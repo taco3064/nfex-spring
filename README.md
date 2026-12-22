@@ -7,35 +7,45 @@
 > | [nfex-intro](https://github.com/taco3064/nfex-intro) | A narrated introduction film, as code | Done · [watch it](https://taco3064.github.io/nfex-intro/) |
 > | [nfex-3d](https://github.com/taco3064/nfex-3d) | A rigged 3D character, as code | In progress |
 > | [nfex-tetris](https://github.com/taco3064/nfex-tetris) | An old React 15 game, upgraded to React 19 | Upgrade done · [play it](https://taco3064.github.io/nfex-tetris/?lan=en) |
-> | [nfex-spring](https://github.com/taco3064/nfex-spring) | A Spring Boot 2.6 backend, upgraded to Spring Boot 4 | In progress |
+> | [nfex-spring](https://github.com/taco3064/nfex-spring) | A Spring Boot 2.6 backend, upgraded to Spring Boot 4 | Upgrade done |
 >
 > **Try Nibfin:** [Quick start](https://taco3064.github.io/gh-nibfin/quick-start/) · [How it works](https://taco3064.github.io/gh-nibfin/how-it-works/) · [Beyond software](https://taco3064.github.io/gh-nibfin/extended-uses/) · [Live results](https://taco3064.github.io/gh-nibfin/live/) · [GitHub Marketplace](https://github.com/marketplace/nibfin) · [Claude plugin](https://claude.ai/customize/plugins/id/9d673008-814c-47be-8563-b7cfa7d05827%40anthropic-plugin-directory?via=directory)
 
-A blogging backend written for Spring Boot 2.6, being upgraded by Nibfin to Spring Boot 4 without its clients noticing.
+A blogging backend written for Spring Boot 2.6, upgraded by Nibfin to Spring Boot 4 without changing what its clients see.
 
 **This is a fork, with thanks to [gothinkster](https://github.com/gothinkster) and the project's contributors.** The application and its design are the original authors' work, from [gothinkster/spring-boot-realworld-example-app](https://github.com/gothinkster/spring-boot-realworld-example-app), licensed under MIT. Please give that repository your star. The original documentation is kept in this fork: [ORIGINAL-README.md](ORIGINAL-README.md).
 
-**Why this project.** Its last change was in 2022, and two major releases of Spring Boot have come out since. The upgrade touches the `javax` packages, the Spring Security configuration, GraphQL, the database access and the date library at once. On a backend, a mistake rarely shows on a screen: a wrong status code or a changed date format breaks someone else's front end in silence. Can Nibfin upgrade every dependency and move the code to the style the new versions recommend, while every client keeps working?
+**Why this project.** Its last change was in 2022, and two major releases of Spring Boot came out after it. The upgrade touches the `javax` packages, the Spring Security configuration, GraphQL, the database access and the date library at once. On a backend, a mistake rarely shows on a screen: a wrong status code or a changed date format breaks someone else's front end in silence. Can Nibfin upgrade every dependency and move the code to the style the new versions recommend, while every client keeps working?
 
-## How Nibfin builds this
+## How Nibfin built this
 
 | Step | In this repo |
 | --- | --- |
 | Proposal | What the API does and the upgrade rules, with numbered rules: what a client sees, how current the dependencies must be, and the order of an upgrade |
-| Issues | [One request](https://github.com/taco3064/nfex-spring/issues) becomes the Issues. `Blocked by` decides the order |
-| Build | Nibfin's station writes the code for each Issue, checks the result against the rules and merges it |
+| Issues | [One request](https://github.com/taco3064/nfex-spring/issues/1) became 14 Issues: tests first, then the upgrades and the rewrites, then the clean-up. `Blocked by` decides the order |
+| Build | Nibfin's station wrote the code for each Issue, checked the result against the rules and merged it |
 | Verify | After each merge, the `Test` workflow builds the project and runs its tests, and the `E2E` workflow starts the packaged application and calls it over HTTP |
 
-## Where it starts
+## What changed
 
-| Part | Before the upgrade |
-| --- | --- |
-| Framework | Spring Boot 2.6, Spring Security with `WebSecurityConfigurerAdapter` |
-| GraphQL | Netflix DGS 4 |
-| Database access | MyBatis with XML mappers, Flyway, SQLite |
-| Dates | Joda-Time |
-| Build | Gradle 7.4, compiled for Java 11 |
-| Tests | 68 unit and integration tests, none over real HTTP |
+| Part | Before | After |
+| --- | --- | --- |
+| Framework | Spring Boot 2.6, `javax` packages | Spring Boot 4.2, `jakarta` packages and modular starters |
+| Security | `WebSecurityConfigurerAdapter` | `SecurityFilterChain` with the lambda style |
+| GraphQL | Netflix DGS 4 | Netflix DGS 12 |
+| Database access | MyBatis starter 2, SQLite | MyBatis starter 4, SQLite; a database file from the old version still opens |
+| JSON | Jackson 2 | Jackson 3 |
+| Dates | Joda-Time | `java.time` |
+| Tokens | JJWT 0.11 | JJWT 0.13 with its new builder and parser; tokens from the old version still work |
+| Build | Gradle 7.4, compiled for Java 11 | Gradle 9.9, compiled for Java 17 |
+| HTTP tests | None | A separate `apiTest` suite, written against the old version before anything was upgraded |
+
+## What this experiment shows
+
+- **A backend can cross two major versions from one request.** Going from Spring Boot 2.6 to 4.2 took 14 Issues and less than ten hours.
+- **New versions mean new style.** The rules ask for the style the new version recommends, so Joda-Time, the old security configuration and the Jackson 2 code were replaced instead of being kept because they still worked.
+- **Clients are the measure.** Nibfin first wrote tests for the old version's answers over HTTP, its tokens and its database file, so every later step was compared with what a client really gets.
+- **The limits are honest.** A person stepped in once for a stopped Issue: the Gradle upgrade left temporary files in its workspace, and Nibfin did not get past that on its own. The work was also paused once to rename this repository.
 
 ## Use it as a reference
 
@@ -43,7 +53,9 @@ A blogging backend written for Spring Boot 2.6, being upgraded by Nibfin to Spri
 | --- | --- |
 | How the checks and the verification after each merge are set up | [`.nibfin/settings.json`](.nibfin/settings.json) and [`.github/workflows/`](.github/workflows/) |
 | How a project gives Nibfin a JDK | [`.nibfin/Containerfile`](.nibfin/Containerfile) |
-| How the request is split and ordered | [Issues](https://github.com/taco3064/nfex-spring/issues?q=is%3Aissue) |
+| How an old API is protected before an upgrade | [`src/apiTest/`](src/apiTest/) and [`src/test/java/io/spring/compat/`](src/test/java/io/spring/compat/) |
+| How the new Spring Security style looks | [`WebSecurityConfig.java`](src/main/java/io/spring/api/security/WebSecurityConfig.java) |
+| How the request was split and ordered | [Issues](https://github.com/taco3064/nfex-spring/issues?q=is%3Aissue) |
 
 ## Scripts
 
