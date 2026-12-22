@@ -60,6 +60,38 @@ tasks.named('test') {
 	useJUnitPlatform()
 }
 
+// HTTP tests against an application that is already running at API_BASE_URL.
+// They are not part of `check` or `build`; run them with `./gradlew apiTest`.
+testing {
+    suites {
+        apiTest(JvmTestSuite) {
+            useJUnitJupiter()
+            dependencies {
+                implementation 'io.rest-assured:rest-assured:4.5.1'
+                implementation 'io.rest-assured:json-path:4.5.1'
+                implementation 'io.rest-assured:xml-path:4.5.1'
+                implementation 'com.fasterxml.jackson.core:jackson-databind'
+                implementation 'org.springframework:spring-jcl'
+            }
+            targets {
+                all {
+                    testTask.configure {
+                        environment 'API_BASE_URL', System.getenv('API_BASE_URL') ?: ''
+                        // The real input is the running server, which Gradle cannot see.
+                        outputs.upToDateWhen { false }
+                        systemProperty 'apitest.applicationProperties',
+                                file('src/main/resources/application.properties').absolutePath
+                        testLogging {
+                            events 'failed'
+                            exceptionFormat 'full'
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 tasks.named('clean') {
     doFirst {
         delete './dev.db'
