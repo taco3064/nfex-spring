@@ -1,0 +1,22 @@
+# Job environment: Java 17 runs the project as it is today; Java 25, the current LTS,
+# is there for releases that need it (Gradle finds it as a toolchain).
+FROM nibfin
+USER root
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends default-jdk-headless curl \
+  && rm -rf /var/lib/apt/lists/*
+RUN set -eu; \
+  case "$(dpkg --print-architecture)" in \
+    amd64) arch=x64; sum=760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0 ;; \
+    arm64) arch=aarch64; sum=c37879e0d08eeb1baa69fcbb7758cd455b7b1c0ceab1e2a136ccb1713c530984 ;; \
+    *) echo "no JDK 25 for this architecture"; exit 1 ;; \
+  esac; \
+  curl --fail --location --silent --show-error --retry 3 --output /tmp/jdk.tar.gz \
+    "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_${arch}_linux_hotspot_25.0.5.1_2.tar.gz"; \
+  echo "$sum  /tmp/jdk.tar.gz" | sha256sum --check --strict -; \
+  mkdir -p /usr/lib/jvm/temurin-25; \
+  tar -xzf /tmp/jdk.tar.gz -C /usr/lib/jvm/temurin-25 --strip-components=1; \
+  rm /tmp/jdk.tar.gz; \
+  /usr/lib/jvm/temurin-25/bin/java -version
+ENV JAVA_HOME=/usr/lib/jvm/default-java
+USER node

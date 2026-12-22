@@ -1,0 +1,41 @@
+name: E2E
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: |
+            25
+            17
+          cache: gradle
+      - run: ./gradlew bootJar
+      - name: Start the packaged application
+        run: |
+          mkdir run && cd run
+          java -jar ../build/libs/*.jar > app.log 2>&1 &
+          for _ in $(seq 60); do
+            if curl --fail --silent http://localhost:8080/tags; then exit 0; fi
+            sleep 1
+          done
+          cat app.log
+          exit 1
+      # The project brings its own HTTP tests once the apiTest task exists.
+      - name: Run the API tests against it
+        run: |
+          if ./gradlew --quiet tasks --all | grep -q '^apiTest\b'; then
+            ./gradlew apiTest
+          fi
+        env:
+          API_BASE_URL: http://localhost:8080

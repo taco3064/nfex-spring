@@ -1,81 +1,62 @@
-# ![RealWorld Example App using Kotlin and Spring](example-logo.png)
+# spring-boot-realworld-example-app
 
-[![Actions](https://github.com/gothinkster/spring-boot-realworld-example-app/workflows/Java%20CI/badge.svg)](https://github.com/gothinkster/spring-boot-realworld-example-app/actions)
+> **Nibfin experiments.** This repository is one of a series that tests how far [Nibfin](https://taco3064.github.io/gh-nibfin/) can go beyond everyday feature work. Each one starts from a Proposal with numbered rules. Nibfin splits it into Issues, its station writes and checks the work, and a workflow verifies the result after every merge.
+>
+> | Experiment | What Nibfin makes | Status |
+> | --- | --- | --- |
+> | [nibfin-intro-video](https://github.com/taco3064/nibfin-intro-video) | A narrated introduction film, as code | Done · [watch it](https://taco3064.github.io/nibfin-intro-video/) |
+> | [nibfin-3d-character](https://github.com/taco3064/nibfin-3d-character) | A rigged 3D character, as code | In progress |
+> | [react-tetris](https://github.com/taco3064/react-tetris) | An old React 15 game, upgraded to React 19 | Upgrade done · [play it](https://taco3064.github.io/react-tetris/?lan=en) |
+> | [spring-boot-realworld-example-app](https://github.com/taco3064/spring-boot-realworld-example-app) | A Spring Boot 2.6 backend, upgraded to Spring Boot 4 | In progress |
+>
+> **Try Nibfin:** [Quick start](https://taco3064.github.io/gh-nibfin/quick-start/) · [How it works](https://taco3064.github.io/gh-nibfin/how-it-works/) · [Beyond software](https://taco3064.github.io/gh-nibfin/extended-uses/) · [Live results](https://taco3064.github.io/gh-nibfin/live/) · [GitHub Marketplace](https://github.com/marketplace/nibfin) · [Claude plugin](https://claude.ai/customize/plugins/id/9d673008-814c-47be-8563-b7cfa7d05827%40anthropic-plugin-directory?via=directory)
 
-> ### Spring boot + MyBatis codebase containing real world examples (CRUD, auth, advanced patterns, etc) that adheres to the [RealWorld](https://github.com/gothinkster/realworld-example-apps) spec and API.
+A blogging backend written for Spring Boot 2.6, being upgraded by Nibfin to Spring Boot 4 without its clients noticing.
 
-This codebase was created to demonstrate a fully fledged full-stack application built with Spring boot + Mybatis including CRUD operations, authentication, routing, pagination, and more.
+**This is a fork, with thanks to [gothinkster](https://github.com/gothinkster) and the project's contributors.** The application and its design are the original authors' work, from [gothinkster/spring-boot-realworld-example-app](https://github.com/gothinkster/spring-boot-realworld-example-app), licensed under MIT. Please give that repository your star. The original documentation is kept in this fork: [ORIGINAL-README.md](ORIGINAL-README.md).
 
-For more information on how to this works with other frontends/backends, head over to the [RealWorld](https://github.com/gothinkster/realworld) repo.
+**Why this project.** Its last change was in 2022, and two major releases of Spring Boot have come out since. The upgrade touches the `javax` packages, the Spring Security configuration, GraphQL, the database access and the date library at once. On a backend, a mistake rarely shows on a screen: a wrong status code or a changed date format breaks someone else's front end in silence. Can Nibfin upgrade every dependency and move the code to the style the new versions recommend, while every client keeps working?
 
-# *NEW* GraphQL Support  
+## How Nibfin builds this
 
-Following some DDD principles. REST or GraphQL is just a kind of adapter. And the domain layer will be consistent all the time. So this repository implement GraphQL and REST at the same time.
+| Step | In this repo |
+| --- | --- |
+| Proposal | What the API does and the upgrade rules, with numbered rules: what a client sees, how current the dependencies must be, and the order of an upgrade |
+| Issues | [One request](https://github.com/taco3064/spring-boot-realworld-example-app/issues) becomes the Issues. `Blocked by` decides the order |
+| Build | Nibfin's station writes the code for each Issue, checks the result against the rules and merges it |
+| Verify | After each merge, the `Test` workflow builds the project and runs its tests, and the `E2E` workflow starts the packaged application and calls it over HTTP |
 
-The GraphQL schema is https://github.com/gothinkster/spring-boot-realworld-example-app/blob/master/src/main/resources/schema/schema.graphqls and the visualization looks like below.
+## Where it starts
 
-![](graphql-schema.png)
+| Part | Before the upgrade |
+| --- | --- |
+| Framework | Spring Boot 2.6, Spring Security with `WebSecurityConfigurerAdapter` |
+| GraphQL | Netflix DGS 4 |
+| Database access | MyBatis with XML mappers, Flyway, SQLite |
+| Dates | Joda-Time |
+| Build | Gradle 7.4, compiled for Java 11 |
+| Tests | 68 unit and integration tests, none over real HTTP |
 
-And this implementation is using [dgs-framework](https://github.com/Netflix/dgs-framework) which is a quite new java graphql server framework.
-# How it works
+## Use it as a reference
 
-The application uses Spring Boot (Web, Mybatis).
+| To see | Look at |
+| --- | --- |
+| How the checks and the verification after each merge are set up | [`.nibfin/settings.json`](.nibfin/settings.json) and [`.github/workflows/`](.github/workflows/) |
+| How a project gives Nibfin a JDK | [`.nibfin/Containerfile`](.nibfin/Containerfile) |
+| How the request is split and ordered | [Issues](https://github.com/taco3064/spring-boot-realworld-example-app/issues?q=is%3Aissue) |
 
-* Use the idea of Domain Driven Design to separate the business term and infrastructure term.
-* Use MyBatis to implement the [Data Mapper](https://martinfowler.com/eaaCatalog/dataMapper.html) pattern for persistence.
-* Use [CQRS](https://martinfowler.com/bliki/CQRS.html) pattern to separate the read model and write model.
+## Scripts
 
-And the code is organized as this:
+The build needs Java 17 or later.
 
-1. `api` is the web layer implemented by Spring MVC
-2. `core` is the business model including entities and services
-3. `application` is the high-level services for querying the data transfer objects
-4. `infrastructure`  contains all the implementation classes as the technique details
+| Script | Does |
+| --- | --- |
+| `./gradlew bootRun` | Runs the application at http://localhost:8080 |
+| `./gradlew build` | Checks the format, runs the tests and packages the application |
+| `./gradlew spotlessApply` | Formats the source |
 
-# Security
+## Build your own with Nibfin
 
-Integration with Spring Security and add other filter for jwt token process.
+Write a Proposal for what you want, and Nibfin plans the Issues, builds each one, verifies the result after every merge and opens a fix when a check fails. It runs on your own Claude subscription, and you can drive it from a chat through the [Nibfin MCP](https://taco3064.github.io/gh-nibfin/mcp/).
 
-The secret key is stored in `application.properties`.
-
-# Database
-
-It uses a ~~H2 in-memory database~~ sqlite database (for easy local test without losing test data after every restart), can be changed easily in the `application.properties` for any other database.
-
-# Getting started
-
-You'll need Java 11 installed.
-
-    ./gradlew bootRun
-
-To test that it works, open a browser tab at http://localhost:8080/tags .  
-Alternatively, you can run
-
-    curl http://localhost:8080/tags
-
-# Try it out with [Docker](https://www.docker.com/)
-
-You'll need Docker installed.
-	
-    ./gradlew bootBuildImage --imageName spring-boot-realworld-example-app
-    docker run -p 8081:8080 spring-boot-realworld-example-app
-
-# Try it out with a RealWorld frontend
-
-The entry point address of the backend API is at http://localhost:8080, **not** http://localhost:8080/api as some of the frontend documentation suggests.
-
-# Run test
-
-The repository contains a lot of test cases to cover both api test and repository test.
-
-    ./gradlew test
-
-# Code format
-
-Use spotless for code format.
-
-    ./gradlew spotlessJavaApply
-
-# Help
-
-Please fork and PR to improve the project.
+[Get started](https://taco3064.github.io/gh-nibfin/quick-start/) · [See what else it builds](https://taco3064.github.io/gh-nibfin/extended-uses/) · [Install from GitHub Marketplace](https://github.com/marketplace/nibfin)

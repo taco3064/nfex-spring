@@ -1,0 +1,10 @@
+{
+  "checks": ["./gradlew --no-daemon spotlessCheck testClasses"],
+  "verify": {
+    "test": { "workflow": "test.yml" },
+    "e2e": { "workflow": "e2e.yml" }
+  },
+  "models": {
+    "claude": { "deliver": "sonnet", "accept": "sonnet" }
+  }
+}
