@@ -34,9 +34,9 @@ class DatabaseCompatibilityTest extends ReleaseCompatibilityTestBase {
   @Test
   void wrongPasswordIsRejected() throws Exception {
     mvc.perform(login("alice@example.test", "password-bob"))
-        .andExpect(status().isUnprocessableEntity());
+        .andExpect(status().isUnprocessableContent());
     mvc.perform(login("nobody@example.test", "password-alice"))
-        .andExpect(status().isUnprocessableEntity());
+        .andExpect(status().isUnprocessableContent());
   }
 
   @Test
