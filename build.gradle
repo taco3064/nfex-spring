@@ -73,7 +73,7 @@ testing {
                 implementation 'io.rest-assured:rest-assured:7.0.0'
                 implementation 'io.rest-assured:json-path-gpath:7.0.0'
                 implementation 'io.rest-assured:xml-path-gpath:7.0.0'
-                implementation 'com.fasterxml.jackson.core:jackson-databind'
+                implementation 'tools.jackson.core:jackson-databind'
             }
             targets {
                 all {

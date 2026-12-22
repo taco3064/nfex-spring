@@ -3,7 +3,6 @@ package io.spring.apitest;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.notNullValue;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
@@ -14,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeAll;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Base class of the HTTP tests. It points rest-assured at the running application and offers
@@ -22,7 +22,7 @@ import org.junit.jupiter.api.BeforeAll;
  */
 abstract class ApiTestBase {
   static final String ISO_TIME = "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$";
-  static final ObjectMapper JSON = new ObjectMapper();
+  static final JsonMapper JSON = JsonMapper.builder().build();
 
   @BeforeAll
   static void pointAtApplication() {
