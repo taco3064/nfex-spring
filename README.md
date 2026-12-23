@@ -1,6 +1,6 @@
 # nfex-spring
 
-> **Nibfin experiments.** This repository is one of a series that tests how far [Nibfin](https://taco3064.github.io/gh-nibfin/) can go beyond everyday feature work. Each one starts from a Proposal with numbered rules. Nibfin splits it into Issues, its station writes and checks the work, and a workflow verifies the result after every merge.
+> **Nibfin experiments.** This repository is one of a series that tests how far [Nibfin](https://taco3064.github.io/gh-nibfin/) can go beyond everyday feature work. Each one starts from a Proposal with numbered rules. Nibfin splits it into Issues, its station writes and checks the work, and after every merge Nibfin starts a workflow that verifies the result.
 >
 > | Experiment | What Nibfin makes | Status |
 > | --- | --- | --- |
@@ -24,7 +24,7 @@ A blogging backend written for Spring Boot 2.6, upgraded by Nibfin to Spring Boo
 | Proposal | What the API does and the upgrade rules, with numbered rules: what a client sees, how current the dependencies must be, and the order of an upgrade |
 | Issues | [One request](https://github.com/taco3064/nfex-spring/issues/1) became 14 Issues: tests first, then the upgrades and the rewrites, then the clean-up. `Blocked by` decides the order |
 | Build | Nibfin's station wrote the code for each Issue, checked the result against the rules and merged it |
-| Verify | After each merge, the `Test` workflow builds the project and runs its tests, and the `E2E` workflow starts the packaged application and calls it over HTTP |
+| Verify | After each merge, Nibfin starts the `Test` workflow, which builds the project and runs its tests, and the `E2E` workflow, which starts the packaged application and calls it over HTTP |
 
 ## What changed
 
