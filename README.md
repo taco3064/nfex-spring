@@ -13,7 +13,7 @@
 
 A blogging backend written for Spring Boot 2.6, upgraded by Nibfin to Spring Boot 4 without changing what its clients see.
 
-**This is a fork, with thanks to [gothinkster](https://github.com/gothinkster) and the project's contributors.** The application and its design are the original authors' work, from [gothinkster/spring-boot-realworld-example-app](https://github.com/gothinkster/spring-boot-realworld-example-app), licensed under MIT. Please give that repository your star. The original documentation is kept in this fork: [ORIGINAL-README.md](ORIGINAL-README.md).
+**This is a fork, with thanks to [Aisensiy](https://github.com/Aisensiy), its author, to [gothinkster](https://github.com/gothinkster) and to the project's contributors.** The application and its design are the original authors' work, from [gothinkster/spring-boot-realworld-example-app](https://github.com/gothinkster/spring-boot-realworld-example-app), licensed under [MIT](LICENSE). Please give that repository your star. The original documentation is kept in this fork: [ORIGINAL-README.md](ORIGINAL-README.md).
 
 **Why this project.** Its last change was in 2022, and two major releases of Spring Boot came out after it. The upgrade touches the `javax` packages, the Spring Security configuration, GraphQL, the database access and the date library at once. On a backend, a mistake rarely shows on a screen: a wrong status code or a changed date format breaks someone else's front end in silence. Can Nibfin upgrade every dependency and move the code to the style the new versions recommend, while every client keeps working?
 
