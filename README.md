@@ -45,6 +45,7 @@ A blogging backend written for Spring Boot 2.6, upgraded by Nibfin to Spring Boo
 - **A backend can cross two major versions from one request.** Going from Spring Boot 2.6 to 4.2 took 14 Issues and less than ten hours.
 - **New versions mean new style.** The rules ask for the style the new version recommends, so Joda-Time, the old security configuration and the Jackson 2 code were replaced instead of being kept because they still worked.
 - **Clients are the measure.** Nibfin first wrote tests for the old version's answers over HTTP, its tokens and its database file, so every later step was compared with what a client really gets.
+- **Hidden checks agree.** We kept 40 checks of the old version, including a database it had written, out of Nibfin's sight and ran them on the upgraded one. All 40 pass.
 - **The limits are honest.** A person stepped in once for a stopped Issue: the Gradle upgrade left temporary files in its workspace, and Nibfin did not get past that on its own. The work was also paused once to rename this repository.
 
 ## Use it as a reference
